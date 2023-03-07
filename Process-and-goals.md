@@ -12,8 +12,11 @@ Deliverables:
      * Binding to at least one 'concrete syntax' (which one?)
      * 'Official' test suite
      * Reference implementation (runs, and passes tests)
+     * Standards body style drafts (IETF??)
 
-Time and resource constraints - how much time do people have available (e.g. Jessica's funding)
+Time and resource constraints
+ * how much time do people have available (e.g. Jessica's funding)
+ * any important upcoming dates
 
 Process
  * Agenda items come from issues and maybe pull requests, or sets of same
