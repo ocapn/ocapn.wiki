@@ -1,3 +1,3 @@
 Welcome to the ocapn wiki!
 
- * [Process and goals notes](process.md)
+ * [Process and goals notes](Process-and-goals.md)
