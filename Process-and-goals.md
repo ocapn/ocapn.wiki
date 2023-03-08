@@ -9,7 +9,7 @@ The purpose and nature of ocapn is described elsewhere.
 Deliverables:
  * Specification document
      * Protocol description in 'abstract syntax'
-     * Binding to at least one 'concrete syntax' (which one?)
+     * Binding to at least one 'concrete syntax' (netlayer) (which one?)
      * 'Official' test suite
      * Reference implementation (runs, and passes tests)
      * Standards body style drafts (IETF??)
@@ -17,6 +17,9 @@ Deliverables:
 Time and resource constraints
  * how much time do people have available (e.g. Jessica's funding)
  * any important upcoming dates
+
+Milestones
+ * ... ?
 
 Process
  * Agenda items come from issues and maybe pull requests, or sets of same
