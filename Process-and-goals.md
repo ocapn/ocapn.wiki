@@ -19,7 +19,7 @@ Time and resource constraints
  * any important upcoming dates
 
 Milestones
- * ... ?
+ * agoric interop with spritely ?
 
 Process
  * Agenda items come from issues and maybe pull requests, or sets of same
