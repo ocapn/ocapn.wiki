@@ -1,6 +1,6 @@
 Jonathan (JAR) is using this as a place to write down his thoughts on the working group's work, for his own edification.  This is just a wiki page and does not necessarily represent consensus.
  * If you'd like to fix typos here, provide uncontroversial information and links - do it
- * Anything warranting discussion or review - maybe do as github issue and I'll rope it back in here
+ * Anything warranting discussion or review, create a github issue and I'll rope it back in here when resolved
 
 Purpose of the meetings/calls and the github repository: to get technical agreement between the implementation efforts that will be helpful in obtaining interoperation.  If it's not about seeking agreement when there is some question as to whether there is or would be agreement, it's not worth meeting time.  Meeting time is precious so we should strive to do preparation privately, on github, or in 'subcommittees' to the extent this is feasible.
 
@@ -20,14 +20,18 @@ Time and resource constraints
 
 Milestones
  * agoric interop with spritely ?
+ * set of draft documents - for internal review, for external review
 
-Process
+Meetings
  * Agenda items come from issues and maybe pull requests, or sets of same
- * Discussion of an agenda item must close with _some_ action
- * Action items are recorded how?  Issue assignments with due dates?  How to track?
+ * Discussion of an agenda item must end with _some_ action: assign responsibility to an individual, delegate in some other way, delay pending triggering event, or close
+ * Action items are recorded how?  Issue assignments with due dates?  But how to track?
+ * Minutes are developed after a meeting.  Any corrections or objections to draft minutes need to be raised and resolved before following meeting.
+
+Other process
  * How do we obtain consensus in email discussion (someone assesses and decides? anyone?)
- * IRC
- * Is there an email list for participants?  Or are we working exclusively from github? - punt
+ * IRC - no one can be expected to read...
+ * Is there an email list for participants?  Or are we working exclusively from github?  Github apparently.
 
 Resources
  * Discussion on github going back to beginning (incl. closed issues)
@@ -36,3 +40,6 @@ Resources
      * Agoric
      * Cap'n Proto
      * more?
+
+Charter
+ * Not urgent apparently.  See #30
