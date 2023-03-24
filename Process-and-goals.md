@@ -10,14 +10,13 @@ Milestones
  * Agoric interop with spritely #22
  * Set of working drafts representing group consensus, for external review
 
-Deliverables:
+Deliverables: (Jessica is shepherding these for now)
  * Working drafts
      * Protocol description in 'abstract syntax'
      * Binding to at least one 'concrete syntax' (netlayer) (which one?)
      * 'Official' test suite
      * Reference implementation (runs, and passes tests)
      * Standards body style drafts (IETF??)
-   Jessica is shepherding these for now.
 
 Time and resource constraints
  * how much time do people have available (e.g. Jessica's funding)?
