@@ -31,7 +31,7 @@ Meetings
 
 Other process
  * Consensus.
- * No email list for participants [grumbe].  All discussion happens in github issues and in meetings of the group.
+ * No email list for participants [grumble].  All group discussion happens in github issues and in meetings of the group.
  * How do we obtain consensus in issue discussion (someone assesses and decides? wing it.)
  * IRC - useful but no one can be expected to read...
 
