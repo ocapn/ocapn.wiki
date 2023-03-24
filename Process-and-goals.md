@@ -4,7 +4,7 @@ Jonathan (JAR) is using this as a place to write down his thoughts on the workin
 
 Purpose of the meetings/calls and the github repository: to get technical agreement between the implementation efforts that will be helpful in obtaining interoperation.  If it's not about seeking agreement when there is some question as to whether there is or would be agreement, it's not worth meeting time.  Meeting time is precious so we should strive to do preparation privately, on github, or in 'subcommittees' to the extent this is feasible.
 
-The purpose and nature of ocapn is described elsewhere.
+The purpose and nature of ocapn are described elsewhere.
 
 Deliverables:
  * Specification document
@@ -13,25 +13,27 @@ Deliverables:
      * 'Official' test suite
      * Reference implementation (runs, and passes tests)
      * Standards body style drafts (IETF??)
+   Jessica is shepherding these for now.
 
 Time and resource constraints
- * how much time do people have available (e.g. Jessica's funding)
- * any important upcoming dates
+ * how much time do people have available (e.g. Jessica's funding)?
+ * any important upcoming dates?
 
 Milestones
  * agoric interop with spritely ?
  * set of draft documents - for internal review, for external review
 
 Meetings
- * Agenda items come from issues and maybe pull requests, or sets of same
+ * Chair prepare agenda.  Agenda items generally come from issues and maybe pull requests, or collections of same.
  * Discussion of an agenda item must end with _some_ action: assign responsibility to an individual, delegate in some other way, delay pending triggering event, or close
  * Action items are recorded how?  Issue assignments with due dates?  But how to track?
  * Minutes are developed after a meeting.  Any corrections or objections to draft minutes need to be raised and resolved before following meeting.
 
 Other process
- * How do we obtain consensus in email discussion (someone assesses and decides? anyone?)
- * IRC - no one can be expected to read...
- * Is there an email list for participants?  Or are we working exclusively from github?  Github apparently.
+ * Consensus.
+ * No email list for participants [grumbe].  All discussion happens in github issues and in meetings of the group.
+ * How do we obtain consensus in issue discussion (someone assesses and decides? wing it.)
+ * IRC - useful but no one can be expected to read...
 
 Resources
  * Discussion on github going back to beginning (incl. closed issues)
