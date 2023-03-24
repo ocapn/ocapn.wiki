@@ -1,6 +1,6 @@
 Jonathan (JAR) is using this as a place to write down his thoughts on the working group's work, for his own edification.  This is just a wiki page and does not necessarily represent consensus.
  * If you'd like to fix typos here, provide uncontroversial information and links - do it or ask me to
- * Anything warranting discussion or review, create a github issue and I'll rope outcome back in here when resolved
+ * For anything warranting discussion or review, create a github issue and I'll rope the outcome back in here when resolved
 
 Purpose of the meetings/calls and the github repository: to get technical agreement between the implementation efforts that will be helpful in obtaining interoperation.  If it's not about seeking agreement when there is some question as to whether there is or would be agreement, it's not worth meeting time.  Meeting time is precious so we should strive to do preparation privately, on github, or in 'subcommittees' to the extent this is feasible.
 
