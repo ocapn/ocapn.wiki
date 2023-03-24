@@ -6,8 +6,12 @@ Purpose of the meetings/calls and the github repository: to get technical agreem
 
 The purpose and nature of ocapn are described elsewhere.
 
+Milestones
+ * Agoric interop with spritely #22
+ * Set of working drafts representing group consensus, for external review
+
 Deliverables:
- * Specification document
+ * Working drafts
      * Protocol description in 'abstract syntax'
      * Binding to at least one 'concrete syntax' (netlayer) (which one?)
      * 'Official' test suite
@@ -18,10 +22,6 @@ Deliverables:
 Time and resource constraints
  * how much time do people have available (e.g. Jessica's funding)?
  * any important upcoming dates?
-
-Milestones
- * agoric interop with spritely ?
- * set of draft documents - for internal review, for external review
 
 Meetings
  * Chair prepare agenda.  Agenda items generally come from issues and maybe pull requests, or collections of same.
