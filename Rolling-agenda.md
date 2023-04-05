@@ -9,7 +9,7 @@ Abstract/concrete syntax
  * Separate documents for abstract and concrete? Who will prepare them?
  * Is there to be at least one concrete syntax that everyone is expected to support? Which one?
 
-Layer 0 [#5](../../issues/5)
+Layer 0 [#5](../issues/5)
 
 Sturdy-ish designators abstract syntax (concrete might or might no be URIs) #29
 
