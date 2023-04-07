@@ -16,7 +16,7 @@ Sturdy-ish designators abstract syntax (concrete might or might no be URIs) [#29
 
 'Bootstrap object' or other way to work with basic non-layer-0 types like maps and sets
 
-The protocol - operators and messages - two party, three party #24 #7
+The protocol - operators and messages - two party, three party [#24](../issues/24) [#7](../issues/7)
 
 Ordering guarantees [#40](../issues/40)
 
