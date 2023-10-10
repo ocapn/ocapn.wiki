@@ -113,7 +113,7 @@ Contended positions:
     - @erights https://github.com/ocapn/ocapn/issues/5#issuecomment-1550481111
 - **indifference**:
     - @zenhack https://github.com/ocapn/ocapn/issues/5#issuecomment-1550546951
-- No other recorded positions, but on October 10, Spritely folks expressed they
+- No other recorded positions, but on October 10, 2023 Spritely folks expressed they
   thought there was consensus toward UTF-8.
 
 Tracking: https://github.com/ocapn/ocapn/issues/47
