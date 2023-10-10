@@ -1,0 +1,245 @@
+
+# OCapN Abstract Syntax and Data Model
+
+This document captures a summary of consensus and remaining contention for the
+OCapN data model and abstract syntax, excluding the concern of concrete
+representation of these on the wire, but including representation and semantics
+in implementation languages.
+
+Agoric currently requires all valid JSON documents to be passable over OCapN,
+so type titles suffixed "(JSON)" participate in this language subset.
+This itself remains a contended position.
+
+## void
+
+- **Guile**: `*unspecified*`
+- **JavaScript**: `undefined`
+- **Python**: `None`
+
+## null (JSON)
+
+In order for the JSON subset of JavaScript to be passable, void must be
+distinguishable from null.
+For this purpose and this purpose alone, we preserve a second bottom-type.
+Consequently, a JavaScript program can parse a JSON file, bounce it off a
+remote Guile program, and write equivalent JSON back with the host
+implementation of `JSON.parse` and `JSON.stringify`.
+We presume that a JSON codec implemented in Guile can be implemented to parse
+and format the same subset of the OCapN data model.
+
+- **Guile**: `json-null` (*imported*)
+- **JavaScript** and **JSON**: `null`
+- **Python**: `Null` (*imported*)
+
+@erights inisists on the JSON `null` https://github.com/ocapn/ocapn/issues/5#issuecomment-826029525
+
+## boolean (JSON)
+
+- **Guile**: `#f`, `#t`
+- **JavaScript** and **JSON**: `false`, `true`
+- **Python**: `False`, `True`
+
+## arbitrary precision integers
+
+- **Guile**: `-1`, `0`, `1`
+- **JavaScript**: `-1n`, `0n`, `1n`
+- **Python**: `-1`, `0`, `1`
+
+## double precision floating point (JSON)
+
+OCapN transits all double precisison floating point numbers as expressible with
+IEEE 754 except for non-canonical NaNs.
+
+> Concretely, the canonical NaN is `0x7ff8_0000_0000_0000`, though this is not
+> a concern of the abstract syntax and data model.
+
+OCapN preserves the distinction between +0 and -0.
+
+| Language       | Negative | Positive |
+|----------------|---------:|---------:|
+| **Guile**      | `-0.0`   | `0.0`    |
+| **JavaScript** | `-0`     | `0`      |
+| **Python**     | `-0.0`   | `0.0`    |
+
+OCapN transits canonical positive and negative infinity.
+
+| Language       | Negative        | Positive       |
+|----------------|----------------:|---------------:|
+| **Guile**      | `-inf.0`        | `+inf.0`       |
+| **JavaScript** | `-Infinity`     | `Infinity`     |
+| **Python**     | `float('-inf')` | `float('inf')` |
+
+OCapN collapses all versions of NaN to a single canonical NaN.
+
+- **JavaScript**: `NaN`
+- **Guile**: `+nan.0`
+- **Python**: `float('nan')`
+
+OCapN provides no support for other floating point precisions.
+
+All real and finite double precision floating point numbers participate in the
+JSON superset of OCapN.
+We expect OCapN-compatible JSON codecs, including the JavaScript `JSON` codec,
+to round-trip all numbers except NaNs, infinities, and negative zero, but all
+other numbers expressible with an IEEE 754 double-precision float to survive a
+round trip without loss of precisision.
+We also do not expect integers expressed with higher precision in JSON to
+survive a round-trip through an OCapN-compatible JSON codec.
+
+Positions
+- As of May 16, @erights insisted that -0 round trip to 0 https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
+- As of May 23, @zenhack proposed preserving -0 https://github.com/ocapn/ocapn/issues/5#issuecomment-1560116857
+
+Tracking: https://github.com/ocapn/ocapn/issues/58
+
+## unicode strings (JSON)
+
+OCapN supports strings of unicode code points.
+
+There remains contention whether OCapN can transit unpaired surrogates.
+If OCapN's data model must be a strict superset of JSON, OCapN must be able to
+transit unpaired surrogates, which are not expressible in UTF-8.
+https://github.com/ocapn/ocapn/issues/5#issuecomment-826029525 (per @erights).
+
+Strings participate in the JSON superset.
+
+Contended positions:
+- **unicode code points, as expressible with UTF-8**:
+    - @kriskowal https://github.com/ocapn/ocapn/issues/5#issuecomment-1550370096
+    - +1 from @dpwiz
+- **unicode code units, as expressible with UTF-16, preserving unpaired surrogates as expressible in JSON**:
+    - @erights https://github.com/ocapn/ocapn/issues/5#issuecomment-1550481111
+- **indifference**:
+    - @zenhack https://github.com/ocapn/ocapn/issues/5#issuecomment-1550546951
+- No other recorded positions, but on October 10, Spritely folks expressed they
+  thought there was consensus toward UTF-8.
+
+Tracking: https://github.com/ocapn/ocapn/issues/47
+
+## byte strings
+
+OCapN supports arbitrary length byte strings.
+
+Tracking: https://github.com/ocapn/ocapn/issues/48
+
+## symbols
+
+There remains contention whether OCapN supports symbols as passable values.
+
+Contended positions:
+
+- **Omit symbols:**
+    - @kriskowal would prefer OCapN to omit symbols as passable values because
+      they are a vector for denial of service (all encountered symbols are
+      interned indefinitely) and they are not necessary for method names,
+      especially if OCapN normalizes method invocation across languages.
+    - @kriskowal Omiting symbols makes OCapN substantially less weird in languages
+      that simply lack symbols.
+    - @erights Omit symbols entirely
+      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550673552
+    - @zenhack Concurs
+      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550676700
+- **Omit JavaScript well-known symbols**:
+    - @erights suggests that JavaScript will differentiate well-known from
+      registered symbols with name mangling rather than entrain that concern in
+      OCapN, but that results in JavaScript rejecting some symbols that would
+      be validly expressed in another version of JavaScript, or Guile, like
+      `@@asyncIterator`.
+      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550122215
+    - @kriskowal takes this to argue specifically against supporting well-known
+      symbols in JavaScript's implementation of OCapN (but not against symbols
+      in general). @kriskowal also asserts that we would not want to
+      contaminate the OCapN ecosystem with JavaScript protocols like the
+      `Symbol.asyncIterator` protocol (since streams over OCapN should pipeline
+      better) and others like `Symbol.iterator` are simply not applicable over
+      the wire.
+      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550181016
+    - @zenhack https://github.com/ocapn/ocapn/issues/5#issuecomment-1550247000
+
+Tracking: https://github.com/ocapn/ocapn/issues/46
+
+## lists (JSON)
+
+OCapN supports arbitrary length lists of other passable values.
+
+- **Guile**: `'()`
+- **JavaScript** and **JSON**: `[]`
+- **Python**: `()` (We have not discussed whether to use tuple or list. Tuple
+  is less mutable, though enforcing immutability in Python is not likely to be
+  a goal the way it is in hardened JavaScript.)
+
+Lists participate in the JSON superset.
+
+Contended positions:
+
+- @zenhack proposed that this data type be named "sequence" in the abstract
+  syntax.  https://github.com/ocapn/ocapn/issues/5#issuecomment-1549012122
+- @kriskowal and @erights strongly prefer "list".
+
+## tagged values
+
+OCapN supports tagged values.
+
+
+Contention:
+- Agoric's CapTP currently only tagged values.
+  Spritely's CapTP currently only supports tagged tuples.
+  We have not reconciled this difference.
+  We could either commit to one or the other, or agree to support both.
+
+Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
+
+## struct (JSON)
+
+A struct is a dictionary with unique, unordered string keys and passable
+values.
+
+> For the purposes of surviving a round trip, the order of appearance of
+> entries in the struct must not be important for determining equivalence.
+> The concrete syntax must impose a canonical order.
+
+@erights prefers to avoid entraining the weirdness of JavaScript key order in
+OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
+
+## capabilities
+
+Tracking: capabilities and promises are distinct https://github.com/ocapn/ocapn/issues/49
+
+## promises
+
+Contention:
+- single value
+- multiple value
+
+Tracking https://github.com/ocapn/ocapn/issues/55
+
+## errors
+
+OCapN can transit errors.
+We have not yet converged on any particular details about the modelling of errors.
+
+## method invocation
+
+Contended positions:
+- @zenhack one argument, one return  https://github.com/ocapn/ocapn/issues/16
+- @kriskowal normalize method name, effectively a list of ASCII lowercase
+  alphanumeric terms starting with an alphabetic character that get reified and
+  recognized in each implementation language's rustic aesthetic, be it strings
+  or symbols in whatever case convention most closely resembles the prevailing
+  trend.
+
+Tracking: https://github.com/ocapn/ocapn/issues/54
+Tracking: https://github.com/ocapn/ocapn/issues/65
+
+## bootstrap convention
+
+Tracking: https://github.com/ocapn/ocapn/issues/62
+
+## locator convention
+
+- https://github.com/ocapn/ocapn/issues/29
+- https://github.com/ocapn/ocapn/issues/41
+
+## order
+
+- https://github.com/ocapn/ocapn/issues/40
