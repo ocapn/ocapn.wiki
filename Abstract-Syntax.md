@@ -1,6 +1,4 @@
 
-# OCapN Abstract Syntax and Data Model
-
 This document captures a summary of consensus and remaining contention for the
 OCapN data model and abstract syntax, excluding the concern of concrete
 representation of these on the wire, but including representation and semantics
