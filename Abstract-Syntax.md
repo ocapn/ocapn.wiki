@@ -94,6 +94,10 @@ Tracking: https://github.com/ocapn/ocapn/issues/58
 
 OCapN supports strings of unicode code points.
 
+- **Guile**: `""`
+- **JavaScript**: `''`
+- **Python**: `''`
+
 There remains contention whether OCapN can transit unpaired surrogates.
 If OCapN's data model must be a strict superset of JSON, OCapN must be able to
 transit unpaired surrogates, which are not expressible in UTF-8.
@@ -118,9 +122,19 @@ Tracking: https://github.com/ocapn/ocapn/issues/47
 
 OCapN supports arbitrary length byte strings.
 
+- **Guile**: `#vu8()`
+- **JavaScript**: To be determined, but likely an object with
+  `Symbol.for('passStyle')` set to `bytes` and an API for moving the bytes into
+  a mutable buffer or composing with other immutable byte strings.
+- **Python**: `b''`
+
 Tracking: https://github.com/ocapn/ocapn/issues/48
 
 ## symbols
+
+- **Guile**: `'name`
+- **JavaScript**: `Symbol.for('name')`
+- **Python**: `Symbol('name')` where `Symbol` is imported from `ocapn`.
 
 There remains contention whether OCapN supports symbols as passable values.
 
@@ -178,6 +192,14 @@ Contended positions:
 
 OCapN supports tagged values.
 
+- **Guile**: 
+- **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
+  `tagged`, with a single `"payload"` field carrying the tagged value,
+  ```js
+  { [Symbol.for('passStyle')]: 'tagged', payload }
+  ```
+- **Python**:
+
 
 Contention:
 - Agoric's CapTP currently only tagged values.
@@ -196,18 +218,32 @@ values.
 > entries in the struct must not be important for determining equivalence.
 > The concrete syntax must impose a canonical order.
 
+- **Guile**: `make-tbd-hash` a hash of undecided type
+- **JavaScript**: `{}`
+- **Python**: `{}`
+
 @erights prefers to avoid entraining the weirdness of JavaScript key order in
 OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 ## capabilities
 
+- **Guile**: 
+- **JavaScript**: An empty object known to the OCapN implementation to
+  represent a settled remote capability.
+- **Python**:
+
 Tracking: capabilities and promises are distinct https://github.com/ocapn/ocapn/issues/49
 
 ## promises
 
+- **Guile**: 
+- **JavaScript**: a JavaScript promise
+- **Python**:
+
 Contention:
-- single value
-- multiple value
+
+- fulfills to a single value
+- fulfills to multiple values
 
 Tracking https://github.com/ocapn/ocapn/issues/55
 
