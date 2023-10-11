@@ -195,9 +195,25 @@ Contended positions:
   syntax.  https://github.com/ocapn/ocapn/issues/5#issuecomment-1549012122
 - @kriskowal and @erights strongly prefer "list".
 
+## Struct (JSON)
+
+A struct is a dictionary with unique, unordered string keys and passable
+values.
+
+> For the purposes of surviving a round trip, the order of appearance of
+> entries in the struct must not be important for determining equivalence.
+> The concrete syntax must impose a canonical order.
+
+- **Guile**: `make-tbd-hash` a hash of undecided type
+- **JavaScript**: `{}`
+- **Python**: `{}`
+
+@erights prefers to avoid entraining the weirdness of JavaScript key order in
+OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
+
 ## Tagged
 
-OCapN supports tagged values.
+OCapN supports user-extensible tagged values.
 
 - **Guile**: 
 - **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
@@ -215,22 +231,6 @@ Contention:
   We could either commit to one or the other, or agree to support both.
 
 Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
-
-## Struct (JSON)
-
-A struct is a dictionary with unique, unordered string keys and passable
-values.
-
-> For the purposes of surviving a round trip, the order of appearance of
-> entries in the struct must not be important for determining equivalence.
-> The concrete syntax must impose a canonical order.
-
-- **Guile**: `make-tbd-hash` a hash of undecided type
-- **JavaScript**: `{}`
-- **Python**: `{}`
-
-@erights prefers to avoid entraining the weirdness of JavaScript key order in
-OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 ## Capability
 
