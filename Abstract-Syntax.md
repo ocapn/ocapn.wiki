@@ -8,13 +8,15 @@ Agoric currently requires all valid JSON documents to be passable over OCapN,
 so type titles suffixed "(JSON)" participate in this language subset.
 This itself remains a contended position.
 
-## void
+# Atoms
+
+## Undefined
 
 - **Guile**: `*unspecified*`
 - **JavaScript**: `undefined`
 - **Python**: `None`
 
-## null (JSON)
+## Null (JSON)
 
 In order for the JSON subset of JavaScript to be passable, void must be
 distinguishable from null.
@@ -31,19 +33,21 @@ and format the same subset of the OCapN data model.
 
 @erights inisists on the JSON `null` https://github.com/ocapn/ocapn/issues/5#issuecomment-826029525
 
-## boolean (JSON)
+## Boolean (JSON)
 
 - **Guile**: `#f`, `#t`
 - **JavaScript** and **JSON**: `false`, `true`
 - **Python**: `False`, `True`
 
-## arbitrary precision integers
+## SignedInteger
+
+OCapN supports arbitrary precision signed integers.
 
 - **Guile**: `-1`, `0`, `1`
 - **JavaScript**: `-1n`, `0n`, `1n`
 - **Python**: `-1`, `0`, `1`
 
-## double precision floating point (JSON)
+## Float64 (JSON)
 
 OCapN transits all double precisison floating point numbers as expressible with
 IEEE 754 except for non-canonical NaNs.
@@ -90,7 +94,7 @@ Positions
 
 Tracking: https://github.com/ocapn/ocapn/issues/58
 
-## unicode strings (JSON)
+## Strings (JSON)
 
 OCapN supports strings of unicode code points.
 
@@ -113,12 +117,12 @@ Contended positions:
     - @erights https://github.com/ocapn/ocapn/issues/5#issuecomment-1550481111
 - **indifference**:
     - @zenhack https://github.com/ocapn/ocapn/issues/5#issuecomment-1550546951
-- No other recorded positions, but on October 10, 2023 Spritely folks expressed they
+- No other recorded positions, but on October 10, Spritely folks expressed they
   thought there was consensus toward UTF-8.
 
 Tracking: https://github.com/ocapn/ocapn/issues/47
 
-## byte strings
+## ByteStrings
 
 OCapN supports arbitrary length byte strings.
 
@@ -130,7 +134,7 @@ OCapN supports arbitrary length byte strings.
 
 Tracking: https://github.com/ocapn/ocapn/issues/48
 
-## symbols
+## Symbols
 
 - **Guile**: `'name`
 - **JavaScript**: `Symbol.for('name')`
@@ -170,7 +174,9 @@ Contended positions:
 
 Tracking: https://github.com/ocapn/ocapn/issues/46
 
-## lists (JSON)
+# Container
+
+## Sequence (JSON)
 
 OCapN supports arbitrary length lists of other passable values.
 
@@ -180,7 +186,7 @@ OCapN supports arbitrary length lists of other passable values.
   is less mutable, though enforcing immutability in Python is not likely to be
   a goal the way it is in hardened JavaScript.)
 
-Lists participate in the JSON superset.
+Sequences participate in the JSON superset.
 
 Contended positions:
 
@@ -188,7 +194,7 @@ Contended positions:
   syntax.  https://github.com/ocapn/ocapn/issues/5#issuecomment-1549012122
 - @kriskowal and @erights strongly prefer "list".
 
-## tagged values
+## Tagged
 
 OCapN supports tagged values.
 
@@ -209,7 +215,7 @@ Contention:
 
 Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
 
-## struct (JSON)
+## Struct (JSON)
 
 A struct is a dictionary with unique, unordered string keys and passable
 values.
@@ -225,7 +231,7 @@ values.
 @erights prefers to avoid entraining the weirdness of JavaScript key order in
 OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
-## capabilities
+## Capability
 
 - **Guile**: 
 - **JavaScript**: An empty object known to the OCapN implementation to
@@ -234,7 +240,7 @@ OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 Tracking: capabilities and promises are distinct https://github.com/ocapn/ocapn/issues/49
 
-## promises
+## Promise
 
 - **Guile**: 
 - **JavaScript**: a JavaScript promise
@@ -247,12 +253,14 @@ Contention:
 
 Tracking https://github.com/ocapn/ocapn/issues/55
 
-## errors
+## Error
 
 OCapN can transit errors.
 We have not yet converged on any particular details about the modelling of errors.
 
-## method invocation
+# Messages
+
+## Deliver
 
 Contended positions:
 - @zenhack one argument, one return  https://github.com/ocapn/ocapn/issues/16
@@ -265,15 +273,17 @@ Contended positions:
 Tracking: https://github.com/ocapn/ocapn/issues/54
 Tracking: https://github.com/ocapn/ocapn/issues/65
 
-## bootstrap convention
+# Conventions
+
+## Bootstrap
 
 Tracking: https://github.com/ocapn/ocapn/issues/62
 
-## locator convention
+## Locator
 
 - https://github.com/ocapn/ocapn/issues/29
 - https://github.com/ocapn/ocapn/issues/41
 
-## order
+# Order
 
 - https://github.com/ocapn/ocapn/issues/40
