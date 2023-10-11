@@ -80,7 +80,7 @@ OCapN collapses all versions of NaN to a single canonical NaN.
 OCapN provides no support for other floating point precisions.
 
 All real and finite double precision floating point numbers participate in the
-JSON superset of OCapN.
+JSON subset of OCapN.
 We expect OCapN-compatible JSON codecs, including the JavaScript `JSON` codec,
 to round-trip all numbers except NaNs, infinities, and negative zero, but all
 other numbers expressible with an IEEE 754 double-precision float to survive a
