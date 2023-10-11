@@ -88,9 +88,10 @@ round trip without loss of precisision.
 We also do not expect integers expressed with higher precision in JSON to
 survive a round-trip through an OCapN-compatible JSON codec.
 
-Positions
+Consensus on preserving -0:
 - As of May 16, @erights insisted that -0 round trip to 0 https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
-- As of May 23, @zenhack proposed preserving -0 https://github.com/ocapn/ocapn/issues/5#issuecomment-1560116857
+- On May 23, @zenhack proposed preserving -0 https://github.com/ocapn/ocapn/issues/5#issuecomment-1560116857
+- We converged out of band and Agoric has committed to preserving -0 https://github.com/endojs/endo/issues/1602
 
 Tracking: https://github.com/ocapn/ocapn/issues/58
 
