@@ -18,9 +18,9 @@ This itself remains a contended position.
 
 ## Null (JSON)
 
-In order for the JSON subset of JavaScript to be passable, void must be
-distinguishable from null.
-For this purpose and this purpose alone, we preserve a second bottom-type.
+In order for the JSON subset of JavaScript to be passable, Undefined must be
+distinguishable from Null.
+For this purpose and this purpose alone, we preserve this second empty (or "unit") type.
 Consequently, a JavaScript program can parse a JSON file, bounce it off a
 remote Guile program, and write equivalent JSON back with the host
 implementation of `JSON.parse` and `JSON.stringify`.
