@@ -225,7 +225,7 @@ OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 ## Tagged
 
-OCapN supports user-extensible tagged values.
+OCapN supports user-extensible tagged values, consisting of a String tagName and a Passable payload.
 
 - **Guile**: 
 - **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
@@ -240,11 +240,9 @@ OCapN supports user-extensible tagged values.
 - **Python**:
 
 
-Contention:
-- Agoric's CapTP currently only tagged values.
-  Spritely's CapTP currently only supports tagged tuples.
-  We have not reconciled this difference.
-  We could either commit to one or the other, or agree to support both.
+Contended positions:
+- Spritely seems to use symbols as tagNames rather than strings.
+- Spritely's CapTP currently only supports tagged tuples rather than a single Passable payload. (Is this still true?)
 
 Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
 
