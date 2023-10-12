@@ -229,7 +229,7 @@ OCapN supports user-extensible tagged values, consisting of a String tagName and
 
 - **Guile**: 
 - **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
-  `tagged`, with a string tagName and a single `"payload"` field carrying the tagged value,
+  `tagged`, with a string tagName and a single `"payload"` field carrying the tagged value.
   ```js
   { 
     [Symbol.for('passStyle')]: 'tagged', 
@@ -256,6 +256,15 @@ This taxonomy does not distinguish between these two forms of Remotable, since t
 
 - **Guile**: 
 - **JavaScript**: A *far object* or a *remote presence* of that far object.
+  ```js
+  { 
+    __proto__: {
+      [Symbol.for('passStyle')]: 'remotable', 
+      [Symbol.toStringTag]: allegedInterfaceName,
+    },
+    ...methods
+  }
+  ```
 - **Python**:
 
 Remotables and Promises are both capabilities for delivering messages to possibly remote objects. Unlike Promises, Remotables have a fresh, stable unforgeable, pass-invariant, comparable identity.
