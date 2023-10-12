@@ -52,7 +52,7 @@ OCapN supports arbitrary precision signed integers.
 OCapN transits all double precisison floating point numbers as expressible with
 IEEE 754, except that OCapN considers all IEEE 754 NaNs as equivalent, i.e., as 
 jointly representing a single abstract NaN value. Thus, any concrete NaN representation
-may validly round trip even if it results in a different representation.
+may validly round trip even if it results in a different concrete representation.
 
 > Concretely, the canonical NaN is `0x7ff8_0000_0000_0000`, though this is not
 > a concern of the abstract syntax and data model.
