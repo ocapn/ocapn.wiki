@@ -239,14 +239,21 @@ Contention:
 
 Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
 
-## Capability
+## Remotable
+
+A Remotable can be
+- An object that can receive remote messages
+- A remote presence of such an object, that forwards messages to that object
+
+This taxonomy does not distinguish between these two forms of Remotable, since this taxonomy is intended to be pass-invariant.
 
 - **Guile**: 
-- **JavaScript**: An empty object known to the OCapN implementation to
-  represent a settled remote capability.
+- **JavaScript**: A *far object* or a *remote presence* of that far object.
 - **Python**:
 
-Tracking: capabilities and promises are distinct https://github.com/ocapn/ocapn/issues/49
+Remotables and Promises are both capabilities for delivering messages to possibly remote objects. Unlike Promises, Remotables have a fresh, stable unforgeable, pass-invariant, comparable identity.
+
+Tracking: https://github.com/ocapn/ocapn/issues/49
 
 ## Promise
 
