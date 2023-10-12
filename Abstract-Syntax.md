@@ -58,6 +58,7 @@ OCapN transits all double precisison floating point numbers as expressible with
 IEEE 754, except that OCapN considers all IEEE 754 NaNs as equivalent, i.e., as 
 jointly representing a single abstract NaN value. Thus, any concrete NaN representation
 may validly round trip even if it results in a different concrete representation.
+However, we encourage concrete representations to use a canonical NaN representation.
 
 > Concretely, the canonical NaN is `0x7ff8_0000_0000_0000`, though this is not
 > a concern of the abstract syntax and data model.
@@ -70,7 +71,7 @@ OCapN preserves the distinction between +0 and -0.
 | **JavaScript** | `-0`     | `0`      |
 | **Python**     | `-0.0`   | `0.0`    |
 
-OCapN transits canonical positive and negative infinity.
+OCapN transits positive and negative infinity.
 
 | Language       | Negative        | Positive       |
 |----------------|----------------:|---------------:|
@@ -78,7 +79,7 @@ OCapN transits canonical positive and negative infinity.
 | **JavaScript** | `-Infinity`     | `Infinity`     |
 | **Python**     | `float('-inf')` | `float('inf')` |
 
-OCapN collapses all versions of NaN to a single canonical NaN.
+OCapN collapses all versions of NaN to a single abstract NaN.
 
 - **JavaScript**: `NaN`
 - **Guile**: `+nan.0`
@@ -209,7 +210,11 @@ values.
 
 > For the purposes of surviving a round trip, the order of appearance of
 > entries in the struct must not be important for determining equivalence.
-> The concrete syntax must impose a canonical order.
+
+Thus, a Struct representation concretely using one key order may validly 
+round-trip into a Struct representation using another key order. However, 
+we encourage concrete representations to use some canonical key order, 
+though this is not a concern of the abstract syntax and data model.
 
 - **Guile**: `make-tbd-hash` a hash of undecided type
 - **JavaScript**: `{}`
