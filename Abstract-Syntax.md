@@ -295,6 +295,7 @@ We have not yet converged on any particular details about the modeling of errors
 
 ---
 ***This concludes the taxonomy of the core data model / abstract syntax. From here down is the abstract syntax of capability-based message passing, which is built on top of this core data model.***
+
 ---
 
 # Messages
