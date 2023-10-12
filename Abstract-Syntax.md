@@ -242,7 +242,7 @@ OCapN supports user-extensible tagged values, consisting of a String tagName and
 
 Contended positions:
 - Spritely seems to use symbols as tagNames rather than strings.
-- Spritely's CapTP currently only supports tagged tuples rather than a single Passable payload. (Is this still true?)
+- Spritely's CapTP currently supports tagged tuples rather than just a single Passable payload. (Is this still true?)
 
 Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
 
