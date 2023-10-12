@@ -198,9 +198,9 @@ Sequences participate in the JSON superset.
 
 Contended positions:
 
-- @zenhack proposed that this data type be named "sequence" in the abstract
+- @zenhack proposed that this data type be named "Sequence" in the abstract
   syntax.  https://github.com/ocapn/ocapn/issues/5#issuecomment-1549012122
-- @kriskowal and @erights strongly prefer "list".
+- @kriskowal and @erights strongly prefer "List".
 
 ## Struct (JSON)
 
