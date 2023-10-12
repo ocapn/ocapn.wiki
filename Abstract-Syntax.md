@@ -229,9 +229,13 @@ OCapN supports user-extensible tagged values.
 
 - **Guile**: 
 - **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
-  `tagged`, with a single `"payload"` field carrying the tagged value,
+  `tagged`, with a string tagName and a single `"payload"` field carrying the tagged value,
   ```js
-  { [Symbol.for('passStyle')]: 'tagged', payload }
+  { 
+    [Symbol.for('passStyle')]: 'tagged', 
+    [Symbol.toStringTag]: tagName,
+    payload
+  }
   ```
 - **Python**:
 
