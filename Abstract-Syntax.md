@@ -47,6 +47,11 @@ OCapN supports arbitrary precision signed integers.
 - **JavaScript**: `-1n`, `0n`, `1n`
 - **Python**: `-1`, `0`, `1`
 
+Contended positions:
+
+- @erights prefers any shorter name that is as clear. Favorite is "Integer" but "BigInt" is acceptable.
+
+
 ## Float64 (JSON)
 
 OCapN transits all double precisison floating point numbers as expressible with
