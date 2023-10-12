@@ -50,7 +50,9 @@ OCapN supports arbitrary precision signed integers.
 ## Float64 (JSON)
 
 OCapN transits all double precisison floating point numbers as expressible with
-IEEE 754 except for non-canonical NaNs.
+IEEE 754, except that OCapN considers all IEEE 754 NaNs as equivalent, i.e., as 
+jointly representing a single abstract NaN value. Thus, any concrete NaN representation
+may validly round trip even if it results in a different representation.
 
 > Concretely, the canonical NaN is `0x7ff8_0000_0000_0000`, though this is not
 > a concern of the abstract syntax and data model.
@@ -84,7 +86,7 @@ JSON subset of OCapN.
 We expect OCapN-compatible JSON codecs, including the JavaScript `JSON` codec,
 to round-trip all numbers except NaNs, infinities, and negative zero, but all
 other numbers expressible with an IEEE 754 double-precision float to survive a
-round trip without loss of precisision.
+round trip without loss of precision.
 We also do not expect integers expressed with higher precision in JSON to
 survive a round-trip through an OCapN-compatible JSON codec.
 
