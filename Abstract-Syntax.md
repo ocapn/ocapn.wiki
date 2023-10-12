@@ -54,7 +54,7 @@ Contended positions:
 
 ## Float64 (JSON)
 
-OCapN transits all double precisison floating point numbers as expressible with
+OCapN round trips all double precisison floating point numbers as expressible with
 IEEE 754, except that OCapN considers all IEEE 754 NaNs as equivalent, i.e., as 
 jointly representing a single abstract NaN value. Thus, any concrete NaN representation
 may validly round trip even if it results in a different concrete representation.
@@ -71,7 +71,7 @@ OCapN preserves the distinction between +0 and -0.
 | **JavaScript** | `-0`     | `0`      |
 | **Python**     | `-0.0`   | `0.0`    |
 
-OCapN transits positive and negative infinity.
+OCapN round trips positive and negative infinity.
 
 | Language       | Negative        | Positive       |
 |----------------|----------------:|---------------:|
@@ -111,9 +111,9 @@ OCapN supports strings of unicode code points.
 - **JavaScript**: `''`
 - **Python**: `''`
 
-There remains contention whether OCapN can transit unpaired surrogates.
+There remains contention whether OCapN can round trip unpaired surrogates.
 If OCapN's data model must be a strict superset of JSON, OCapN must be able to
-transit unpaired surrogates, which are not expressible in UTF-8.
+round trip unpaired surrogates, which are not expressible in UTF-8.
 https://github.com/ocapn/ocapn/issues/5#issuecomment-826029525 (per @erights).
 
 Strings participate in the JSON superset.
@@ -287,7 +287,14 @@ Tracking https://github.com/ocapn/ocapn/issues/55
 ## Error
 
 OCapN can transit errors.
-We have not yet converged on any particular details about the modelling of errors.
+We have not yet converged on any particular details about the modeling of errors. The purpose of errors is typically to indicate that some requested operation failed. The purpose of the contents of errors is to preserve and convey diagnostic information, mostly to help debug problems, such as the root cause of a surprising failure. This is a best-efforts obligation, for which we have not yet decided either what contents are required, nor what is allowed, nor what must be preserved as errors are passed from one site to another. Until these details are decided, the only hard requirement is that an error round trip to an error. We avoid any interpretation for now as to whether it is the "same" error.
+
+- **Guile**: 
+- **JavaScript**: a JavaScript Error object
+- **Python**:
+
+---
+***This concludes the taxonomy of the core data model / abstract syntax. From here down is the abstract syntax of capability-based message passing, which is built on top of this core data model.***
 
 # Messages
 
