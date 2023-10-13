@@ -284,25 +284,6 @@ Contention:
 
 Tracking https://github.com/ocapn/ocapn/issues/55
 
-## Hand-off
-
-Passable values over an OCapN session may include promises for passable values that can only be settled over an OCapN session with a third-party. The in-language representation of such a value is the same as Promise. The OCapN abstract representation is a hand-off record that includes:
-
-- a nonce that addresses a value held by the third-party
-- identification for the third-party
-- addresses for connecting to the third-party over potentially various protocols
-
-Contended positions:
-
-- Layering of cryptography https://github.com/ocapn/ocapn/issues/53
-- The ability to filter third-party addresses by protocol (transport negotiation) https://github.com/ocapn/ocapn/pull/73#discussion_r1322360973
-- Whether the in-band hand-off record should embed or link the connection hints (protocols and addresses)
-
-Tracking:
-
-- Requirements https://github.com/ocapn/ocapn/issues/12
-
-
 ## Error
 
 OCapN can transit errors.
