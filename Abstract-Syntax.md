@@ -27,7 +27,7 @@ implementation of `JSON.parse` and `JSON.stringify`.
 We presume that a JSON codec implemented in Guile can be implemented to parse
 and format the same subset of the OCapN data model.
 
-- **Guile**: `json-null` (*imported*)
+- **Guile**: tentatively `json-null` (*imported*)
 - **JavaScript** and **JSON**: `null`
 - **Python**: `Null` (*imported*)
 
@@ -50,11 +50,12 @@ OCapN supports arbitrary precision signed integers.
 Contended positions:
 
 - @erights prefers any shorter name that is as clear. Favorite is "Integer" but "BigInt" is acceptable.
+- tentative agreement with @tsyesika, @cwebber
 
 
 ## Float64 (JSON)
 
-OCapN round trips all double precisison floating point numbers as expressible with
+OCapN round trips all double precision floating point numbers as expressible with
 IEEE 754, except that OCapN considers all IEEE 754 NaNs as equivalent, i.e., as 
 jointly representing a single abstract NaN value. Thus, any concrete NaN representation
 may validly round trip even if it results in a different concrete representation.
@@ -119,6 +120,7 @@ https://github.com/ocapn/ocapn/issues/5#issuecomment-826029525 (per @erights).
 Strings participate in the JSON superset.
 
 Contended positions:
+- Agoric and Spritely do not agree upon whether OCapn can round-trip unpaired surrogates.
 - **unicode code points, as expressible with UTF-8**:
     - @kriskowal https://github.com/ocapn/ocapn/issues/5#issuecomment-1550370096
     - +1 from @dpwiz
@@ -142,12 +144,15 @@ OCapN supports arbitrary length byte strings.
 - **Python**: `b''`
 
 Tracking: https://github.com/ocapn/ocapn/issues/48
+Contention: TBD (byte, octet) x (vector, array)
 
 ## Symbols
 
 - **Guile**: `'name`
 - **JavaScript**: `Symbol.for('name')`
 - **Python**: `Symbol('name')` where `Symbol` is imported from `ocapn`.
+
+Agoric and Spritely have tentative consensus that OCapN will support symbols. However, @kriskowal would like to revisit this to broaden idiomatic portability with other languages and encourage common idioms for method based protocols like the nonce locator and bootstrap objects in general.
 
 There remains contention whether OCapN supports symbols as passable values.
 
@@ -227,7 +232,7 @@ OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 OCapN supports user-extensible tagged values, consisting of a String tagName and a Passable payload.
 
-- **Guile**: 
+- **Guile**: currently a Guile record labeled `'(syrec ...)` (**imported**)
 - **JavaScript**: an object with the key `Symbol.for('passStyle')` and value
   `tagged`, with a string tagName and a single `"payload"` field carrying the tagged value.
   ```js
@@ -281,6 +286,7 @@ Contention:
 
 - fulfills to a single value
 - fulfills to multiple values
+- hand-off records appear in-band in Goblins, whereas Agoric uses promises
 
 Tracking https://github.com/ocapn/ocapn/issues/55
 
