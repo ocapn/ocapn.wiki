@@ -47,7 +47,7 @@ OCapN supports arbitrary precision signed integers.
 - **JavaScript**: `-1n`, `0n`, `1n`
 - **Python**: `-1`, `0`, `1`
 
-We achieved consensus on the name `Integer` at the [November 14, 2023 meeting](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/).
+We achieved consensus on the name `Integer` at the [November 14, 2023 meeting](https://github.com/ocapn/ocapn/issues/94).
 
 ## Float64 (JSON)
 
@@ -142,7 +142,7 @@ OCapN supports arbitrary length byte strings.
 Tracking: https://github.com/ocapn/ocapn/issues/48
 Contention: TBD (byte, octet) x (vector, array, string)
 
-At the [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/) meeting, we agreed to settle on the prefix “byte” and agreed to decide at the next meeting based on a [reactji poll](https://github.com/ocapn/ocapn/issues/48#issuecomment-1811097196).
+At the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting, we agreed to settle on the prefix “byte” and agreed to decide at the next meeting based on a [reactji poll](https://github.com/ocapn/ocapn/issues/48#issuecomment-1811097196).
 
 ## Symbols
 
@@ -200,7 +200,7 @@ OCapN supports arbitrary length lists of other passable values.
 
 Sequences participate in the JSON superset.
 
-We achieved consensus to name the type “List” at the [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/) meeting.
+We achieved consensus to name the type “List” at the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting.
 
 ## Struct (JSON)
 
@@ -242,7 +242,7 @@ OCapN supports user-extensible tagged values, consisting of a String tagName and
 - **Python**:
 
 Consensus positions:
-- OCapN tagged data will have a single value (not be variadic) [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/)
+- OCapN tagged data will have a single value (not be variadic) [November 14, 2023](https://github.com/ocapn/ocapn/issues/94)
 
 Contended positions:
 - Spritely seems to use symbols as tagNames rather than strings.
