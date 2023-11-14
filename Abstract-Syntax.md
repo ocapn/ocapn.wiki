@@ -39,7 +39,7 @@ and format the same subset of the OCapN data model.
 - **JavaScript** and **JSON**: `false`, `true`
 - **Python**: `False`, `True`
 
-## SignedInteger
+## Integer
 
 OCapN supports arbitrary precision signed integers.
 
@@ -47,11 +47,7 @@ OCapN supports arbitrary precision signed integers.
 - **JavaScript**: `-1n`, `0n`, `1n`
 - **Python**: `-1`, `0`, `1`
 
-Contended positions:
-
-- @erights prefers any shorter name that is as clear. Favorite is "Integer" but "BigInt" is acceptable.
-- tentative agreement with @tsyesika, @cwebber
-
+We achieved consensus on the name `Integer` at the [November 14, 2023 meeting](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/).
 
 ## Float64 (JSON)
 
@@ -144,7 +140,9 @@ OCapN supports arbitrary length byte strings.
 - **Python**: `b''`
 
 Tracking: https://github.com/ocapn/ocapn/issues/48
-Contention: TBD (byte, octet) x (vector, array)
+Contention: TBD (byte, octet) x (vector, array, string)
+
+At the [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/) meeting, we agreed to settle on the prefix “byte” and agreed to decide at the next meeting based on a [reactji poll](https://github.com/ocapn/ocapn/issues/48#issuecomment-1811097196).
 
 ## Symbols
 
@@ -190,7 +188,7 @@ Tracking: https://github.com/ocapn/ocapn/issues/46
 
 # Container
 
-## Sequence (JSON)
+## List (JSON)
 
 OCapN supports arbitrary length lists of other passable values.
 
@@ -202,11 +200,7 @@ OCapN supports arbitrary length lists of other passable values.
 
 Sequences participate in the JSON superset.
 
-Contended positions:
-
-- @zenhack proposed that this data type be named "Sequence" in the abstract
-  syntax.  https://github.com/ocapn/ocapn/issues/5#issuecomment-1549012122
-- @kriskowal and @erights strongly prefer "List".
+We achieved consensus to name the type “List” at the [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/) meeting.
 
 ## Struct (JSON)
 
@@ -225,7 +219,10 @@ though this is not a concern of the abstract syntax and data model.
 - **JavaScript**: `{}`
 - **Python**: `{}`
 
-@erights prefers to avoid entraining the weirdness of JavaScript key order in
+There are no contended positions.
+
+Non-contended positions held:
+- @erights prefers to avoid entraining the weirdness of JavaScript key order in
 OCapN https://github.com/ocapn/ocapn/issues/5#issuecomment-1550020450
 
 ## Tagged
@@ -244,12 +241,14 @@ OCapN supports user-extensible tagged values, consisting of a String tagName and
   ```
 - **Python**:
 
+Consensus positions:
+- OCapN tagged data will have a single value (not be variadic) [November 14, 2023](https://cryptpad.fr/code/#/2/code/edit/BZaC8O2b8-5GunVGmtk2CA9k/)
 
 Contended positions:
 - Spritely seems to use symbols as tagNames rather than strings.
-- Spritely's CapTP currently supports tagged tuples rather than just a single Passable payload. (Is this still true?)
 
-Tracking: what are tagged values for? https://github.com/ocapn/ocapn/issues/52
+Tracking:
+- What are tagged values for? https://github.com/ocapn/ocapn/issues/52
 
 ## Remotable
 
