@@ -129,7 +129,7 @@ Contended positions:
 
 Tracking: https://github.com/ocapn/ocapn/issues/47
 
-## ByteStrings
+## ByteArray
 
 OCapN supports arbitrary length byte strings.
 
@@ -143,6 +143,8 @@ Tracking: https://github.com/ocapn/ocapn/issues/48
 Contention: TBD (byte, octet) x (vector, array, string)
 
 At the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting, we agreed to settle on the prefix “byte” and agreed to decide at the next meeting based on a [reactji poll](https://github.com/ocapn/ocapn/issues/48#issuecomment-1811097196).
+
+[Jan 2024 meeting notes](https://cryptpad.fr/code/#/2/code/edit/Ng7kXl9rCF5qnTQX60UCpDHE/) record that we agreed on ByteArray because it was the winner of the poll, and we had already agreed to resolve this specific issue by poll among these three choices.
 
 ## Symbols
 
