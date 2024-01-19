@@ -100,7 +100,7 @@ Consensus on preserving -0:
 
 Tracking: https://github.com/ocapn/ocapn/issues/58
 
-## Strings (JSON)
+## String (JSON)
 
 OCapN supports strings of unicode code points.
 
@@ -146,7 +146,7 @@ At the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting, we
 
 [Jan 2024 meeting notes](https://cryptpad.fr/code/#/2/code/edit/Ng7kXl9rCF5qnTQX60UCpDHE/) record that we agreed on ByteArray because it was the winner of the poll, and we had already agreed to resolve this specific issue by poll among these three choices.
 
-## Symbols
+## Symbol
 
 - **Guile**: `'name`
 - **JavaScript**: `Symbol.for('name')`
