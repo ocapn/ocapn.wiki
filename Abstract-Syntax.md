@@ -129,6 +129,8 @@ Contended positions:
 
 Tracking: https://github.com/ocapn/ocapn/issues/47
 
+[Jan 2024 meeting notes](https://cryptpad.fr/code/#/2/code/edit/Ng7kXl9rCF5qnTQX60UCpDHE/) record that we agreed that strings can only be well-formed Unicode, i.e., cannot contain unpaired surrogates. For JavaScript, if a string does not pass [the `isWellFormed` predicate](https://github.com/tc39/proposal-is-usv-string), then it is not a Passable string. Agoric has yet to implement this validation, but will.
+
 ## ByteArray
 
 OCapN supports arbitrary length byte strings.
