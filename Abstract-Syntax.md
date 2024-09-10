@@ -151,7 +151,14 @@ At the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting, we
 ## Selector
 
 - **Guile**: symbol `'name`
-- **JavaScript**: `{[Symbol.for('passStyle')]: 'selector', selector: 'name'}` or `makeSelector('name')` where `makeSelector` is imported from `ocapn`.
+- **JavaScript**:
+  ```js
+  {
+    [Symbol.for('passStyle')]: 'selector',
+    selector: 'name'
+  }`
+  ```
+  or `makeSelector('name')` where `makeSelector` is imported from `ocapn`.
 - **Python**: `Selector('name')` where `Selector` is imported from `ocapn`.
 
 Tracking: https://github.com/ocapn/ocapn/issues/46
