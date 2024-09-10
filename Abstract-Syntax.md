@@ -148,45 +148,11 @@ At the [November 14, 2023](https://github.com/ocapn/ocapn/issues/94) meeting, we
 
 [Jan 2024 meeting notes](https://cryptpad.fr/code/#/2/code/edit/Ng7kXl9rCF5qnTQX60UCpDHE/) record that we agreed on ByteArray because it was the winner of the poll, and we had already agreed to resolve this specific issue by poll among these three choices.
 
-## Symbol
+## Selector
 
-- **Guile**: `'name`
-- **JavaScript**: `Symbol.for('name')`
-- **Python**: `Symbol('name')` where `Symbol` is imported from `ocapn`.
-
-Agoric and Spritely have tentative consensus that OCapN will support symbols. However, @kriskowal would like to revisit this to broaden idiomatic portability with other languages and encourage common idioms for method based protocols like the nonce locator and bootstrap objects in general.
-
-There remains contention whether OCapN supports symbols as passable values.
-
-Contended positions:
-
-- **Omit symbols:**
-    - @kriskowal would prefer OCapN to omit symbols as passable values because
-      they are a vector for denial of service (all encountered symbols are
-      interned indefinitely) and they are not necessary for method names,
-      especially if OCapN normalizes method invocation across languages.
-    - @kriskowal Omiting symbols makes OCapN substantially less weird in languages
-      that simply lack symbols.
-    - @erights Omit symbols entirely
-      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550673552
-    - @zenhack Concurs
-      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550676700
-- **Omit JavaScript well-known symbols**:
-    - @erights suggests that JavaScript will differentiate well-known from
-      registered symbols with name mangling rather than entrain that concern in
-      OCapN, but that results in JavaScript rejecting some symbols that would
-      be validly expressed in another version of JavaScript, or Guile, like
-      `@@asyncIterator`.
-      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550122215
-    - @kriskowal takes this to argue specifically against supporting well-known
-      symbols in JavaScript's implementation of OCapN (but not against symbols
-      in general). @kriskowal also asserts that we would not want to
-      contaminate the OCapN ecosystem with JavaScript protocols like the
-      `Symbol.asyncIterator` protocol (since streams over OCapN should pipeline
-      better) and others like `Symbol.iterator` are simply not applicable over
-      the wire.
-      https://github.com/ocapn/ocapn/issues/5#issuecomment-1550181016
-    - @zenhack https://github.com/ocapn/ocapn/issues/5#issuecomment-1550247000
+- **Guile**: symbol `'name`
+- **JavaScript**: `{[Symbol.for('passStyle')]: 'selector', selector: 'name'}` or `makeSelector('name')` where `makeSelector` is imported from `ocapn`.
+- **Python**: `Selector('name')` where `Selector` is imported from `ocapn`.
 
 Tracking: https://github.com/ocapn/ocapn/issues/46
 
